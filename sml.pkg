@@ -1,0 +1,5 @@
+package github.com/sjqtentacles/sml-bm25
+
+require {
+  github.com/sjqtentacles/sml-invertedindex
+}

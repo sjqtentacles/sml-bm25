@@ -1,0 +1,15 @@
+(* Test executable basis: the bm25 library (which pulls in the vendored
+   sml-invertedindex) plus the harness, helpers, and per-feature suites. *)
+$(SML_LIB)/basis/basis.mlb
+
+../src/bm25.mlb
+
+harness.sml
+support.sml
+test_corpus.sml
+test_idf.sml
+test_score.sml
+test_lengthnorm.sml
+test_ties.sml
+entry.sml
+main.sml
