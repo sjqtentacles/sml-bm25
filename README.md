@@ -13,7 +13,7 @@ underlying postings. No FFI, no external dependencies at runtime, and
 
 ## Status
 
-- 44 assertions, green on MLton and Poly/ML.
+- 50 assertions, green on MLton and Poly/ML.
 - Basis-library + vendored `sml-invertedindex` only; deterministic across
   compilers.
 - Vendors `sml-invertedindex` (Layout B) under
@@ -125,7 +125,7 @@ make example     # build + run examples/demo.sml
 make clean
 ```
 
-Both compilers run the same strict-TDD suite (44 assertions), pinned to
+Both compilers run the same strict-TDD suite (50 assertions), pinned to
 hand-computed reference values on a tiny 3-document corpus:
 
 - **closed-form BM25** scores for the query `["cat","sat"]` (`k1 = 1.2`,

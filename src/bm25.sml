@@ -39,6 +39,8 @@ struct
   fun addDoc (idx : index) docid tokens : index =
     let
       val { ii, docs } = idx
+      (* The index never matches "", so it must not count toward |d| either. *)
+      val tokens = List.filter (fn t => t <> "") tokens
       val docs' = (docid, tokens) :: List.filter (fn (d, _) => d <> docid) docs
     in
       { ii = II.addDoc ii docid tokens, docs = docs' }

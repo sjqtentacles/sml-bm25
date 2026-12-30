@@ -48,6 +48,24 @@ struct
       val () = Harness.section "corpus: empty"
       val () = checkApprox "avgDocLength [] = 0.0" (0.0, B.avgDocLength B.empty)
       val () = Harness.checkInt "numDocs [] = 0" (0, B.numDocs B.empty)
+
+      val () = Harness.section "corpus: empty-string tokens are dropped"
+      val padded = B.addDoc (B.addDoc B.empty 0 ["x", "a", "", "", ""])
+                     1 ["x", "a"]
+      val () = Harness.checkInt "docLength ignores empty tokens"
+                 (2, B.docLength padded 0)
+      val () = checkApprox "avgDocLength ignores empty tokens"
+                 (2.0, B.avgDocLength padded)
+      val () = Harness.checkInt "df(empty string) = 0" (0, B.docFreq padded "")
+      val ranked = B.score padded { k1 = 1.2, b = 0.75 } ["x"]
+      val () = Harness.checkIntList "equal documents tie in docid order"
+                 ([0, 1], List.map #1 ranked)
+      val () = Harness.check "equal documents score the same"
+                 (case ranked of
+                    [(_, s0), (_, s1)] => approx (s0, s1)
+                  | _ => false)
+      val () = Harness.checkInt "a document of only empty tokens has length 0"
+                 (0, B.docLength (B.addDoc B.empty 7 ["", ""]) 7)
     in
       ()
     end

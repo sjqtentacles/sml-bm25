@@ -52,7 +52,9 @@ sig
   val empty : index
 
   (* `addDoc idx docid tokens` records `tokens` (in order) under `docid`.
-     Re-adding an existing `docid` replaces its previous tokens. *)
+     Re-adding an existing `docid` replaces its previous tokens. Empty-string
+     tokens are dropped: they match no query and do not count toward the
+     document length. *)
   val addDoc : index -> int -> string list -> index
 
   (* Number of documents in the corpus. *)
